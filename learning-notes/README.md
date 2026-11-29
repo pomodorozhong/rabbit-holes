@@ -60,3 +60,10 @@ The two-digit filename prefix follows the order in which each note subject was m
   - What probability does a p-value measure, and why include outcomes beyond the observed one?
   - When would 300 pulls give statistically significant evidence against an advertised 2% rate?
   - How should a scientific paper interpret statistical significance alongside effect size and uncertainty?
+- [Lean 4 proofs for software](11-lean4-proofs-for-software.md)
+  - How can a Lean proof connect to the code that ships, and what did OpenAI's Pando and AWS's Cedar do?
+  - What does proving a Lean copy of the logic look like on a small project, and which part stays manual?
+  - How does proven logic reach a project written in Rust, Swift, or Python?
+- [Checklist: is this code a good first Lean project?](11-lean4-proofs-for-software-checklist.md)
+  - Which signs show that a piece of code is a good or poor fit for checking with Lean?
+  - Which approach should a first project start with, and why does each check matter?
