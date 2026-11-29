@@ -60,10 +60,10 @@ The two-digit filename prefix follows the order in which each note subject was m
   - What probability does a p-value measure, and why include outcomes beyond the observed one?
   - When would 300 pulls give statistically significant evidence against an advertised 2% rate?
   - How should a scientific paper interpret statistical significance alongside effect size and uncertainty?
-- [Using Lean to check software designs](lean-software-design.md)
-  - What did OpenAI's Pando post claim about Lean, and how can a proof connect to the code that ships?
-  - What does a reference-version workflow look like on a small project, and why does the theorem statement matter more than the proof?
-  - Can Lean code become production Rust, C, or Python code, and does translating Rust into Lean make correctness automatic?
-- [Checklist: is this code a good first Lean project?](lean-software-design-checklist.md)
+- [Lean 4 proofs for software](11-lean4-proofs-for-software.md)
+  - How can a Lean proof connect to the code that ships, and what did OpenAI's Pando and AWS's Cedar do?
+  - What does proving a Lean copy of the logic look like on a small project, and which part stays manual?
+  - How does proven logic reach a project written in Rust, Swift, or Python?
+- [Checklist: is this code a good first Lean project?](11-lean4-proofs-for-software-checklist.md)
   - Which signs show that a piece of code is a good or poor fit for checking with Lean?
   - Which approach should a first project start with, and why does each check matter?

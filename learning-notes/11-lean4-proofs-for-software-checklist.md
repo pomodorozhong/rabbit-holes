@@ -1,6 +1,6 @@
 # Checklist: is this code a good first Lean project?
 
-Use this list to decide whether a piece of code is worth checking with Lean 4, and which approach to start with. The approaches and the `dedup` example come from [the learning note on using Lean to check software designs](lean-software-design.md). The items reflect judgment from general experience rather than measured results, so treat them as a starting point. *(As of 2026-11-29.)*
+Use this list to decide whether a piece of code is worth checking with Lean 4, and which approach to start with. The approaches and the `dedup` example come from [the learning note on Lean 4 proofs for software](11-lean4-proofs-for-software.md). The items reflect judgment from general experience rather than measured results, so treat them as a starting point. *(As of 2026-11-29.)*
 
 ## Checklist
 
@@ -24,9 +24,9 @@ Use this list to decide whether a piece of code is worth checking with Lean 4, a
 
 **Which approach to start with**
 
-- [ ] **A1. Reference version with differential testing:** the default first step, for any language.
-- [ ] **A2. Aeneas:** when the logic is already in safe Rust and you want a proof about the code you ship.
-- [ ] **A3. Lean as the production code:** when the piece can be its own small module called through C.
+- [ ] **A1. Prove a Lean copy:** the default first step, for any language, with differential testing linking the copy to your code.
+- [ ] **A2. Prove the shipped Rust with Aeneas:** when the logic is already in safe Rust and you want a proof about the code you ship.
+- [ ] **A3. Ship the Lean code:** when the piece can be its own small module, run as a Lean program or called through C.
 
 ## Why each check matters
 
@@ -54,8 +54,8 @@ Use this list to decide whether a piece of code is worth checking with Lean 4, a
 
 **P5. Taste.** A proof needs a precise statement to prove. When the right answer is a matter of judgment, there is nothing precise to state, and user feedback is the better check.
 
-**A1. Reference version with differential testing.** It works with any production language, needs no translation tool, and keeps the Lean part small and simple. The trade-off is that the link between the proof and the real code is only as strong as the random inputs tried. AWS's Cedar project uses this approach, which shows it scales beyond toy examples.
+**A1. Prove a Lean copy.** It works with any production language, needs no translation tool, and keeps the Lean part small and simple. The trade-off is that the link between the proof and the real code is only as strong as the random inputs tried. AWS's Cedar project uses this approach, which shows it scales beyond toy examples.
 
-**A2. Aeneas.** Translating the Rust you ship into Lean means the proof is about the real code, not a copy, so there is no gap left for testing to cover. In exchange, the code must stay inside the part of safe Rust that Aeneas supports, and you rely on its translation being faithful.
+**A2. Prove the shipped Rust with Aeneas.** Translating the Rust you ship into Lean means the proof is about the real code, not a copy, so there is no gap left for testing to cover. In exchange, the code must stay inside the part of safe Rust that Aeneas supports, and you rely on its translation being faithful.
 
-**A3. Lean as the production code.** When the proved function is the one that runs, there is no gap between them at all. The cost is at the boundary: the Lean reference manual describes the C interface as unstable, and passing data between Lean and another language takes extra work, so this suits a small, self-contained module best.
+**A3. Ship the Lean code.** When the proved function is the one that runs, there is no gap between them at all. The cost is at the boundary: the Lean reference manual describes the C interface as unstable, and passing data between Lean and another language takes extra work, so this suits a small, self-contained module best.
