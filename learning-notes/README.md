@@ -67,3 +67,9 @@ The two-digit filename prefix follows the order in which each note subject was m
 - [Checklist: is this code a good first Lean project?](11-lean4-proofs-for-software-checklist.md)
   - Which signs show that a piece of code is a good or poor fit for checking with Lean?
   - Which approach should a first project start with, and why does each check matter?
+- [Session traces and happy paths in game design](12-session-traces-and-happy-paths.md)
+  - What does a UX happy path look like, and what is a session trace in game design?
+  - How does a session trace differ from a happy path, and what do game designers call a happy path?
+  - How can a game loop that is not built yet be written down at the detail of a session trace?
+- [Example: a Hades starter happy path and session walkthrough (Traditional Chinese)](12-hades-starter-happy-path-zh-hant.md)
+  - What do a happy path, its unhappy paths, and a target session walkthrough look like for a new player's first session?
