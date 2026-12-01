@@ -49,6 +49,11 @@
 - **Check:** The user responded by choosing a term, which suggests the distinction was followed; it was not restated.
 - **Sources:** None; general knowledge, unchecked, and how often each term is used was not measured.
 
+## Checks during the write-up
+
+- On 2026-12-01, at the user's request, the note's definitions were checked against sources: [Wikipedia on happy path](https://en.wikipedia.org/wiki/Happy_path), [The Angry GM on critical and golden paths](https://theangrygm.com/pretty-good-dungeon-critical-paths/), [How to Make an RPG glossary](https://howtomakeanrpg.com/r/glossary.html), [Game Developer on golden paths](https://www.gamedeveloper.com/design/troll-games-design-a-golden-path), [Spotify Engineering on Golden Paths](https://engineering.atspotify.com/2020/8/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem) and [G-Player (DiGRA and FDG 2016) on play traces](https://dl.digra.org/index.php/dl/article/download/792/792).
+- No source was found for a fixed meaning of "session trace", for game QA teams using "happy path", or for "golden path testing" as a QA practice. The last two were removed from the note, and the designed-walkthrough reading of "session trace" is marked as coming from the session. Claims that teams use a happy path as a baseline for counting steps or as a first usability script were also removed as unchecked.
+
 ## The user's views and conclusions
 
 - The user wants trace-level granularity for a player journey that is not implemented yet.
