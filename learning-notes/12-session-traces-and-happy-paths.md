@@ -1,6 +1,6 @@
 # Session traces and happy paths in game design
 
-**Bottom line:** A UX happy path lists the steps of one task when nothing goes wrong. A session trace follows a whole play session, either as a designed walkthrough or as a log of what a real player did. To plan a game loop that is not built yet, write its happy path first to agree on the steps, then a session walkthrough that adds time, feelings and pacing. The [companion Hades example](12-hades-starter-happy-path-zh-hant.md), in Traditional Chinese, shows both forms for a new player's first session.
+**Bottom line:** A UX happy path lists the steps of one task when nothing goes wrong. A session trace follows a whole play session, either as a designed walkthrough or as a log of what a real player did. To plan a game loop that is not built yet, write its happy path first to agree on the steps, then a session walkthrough that adds time, feelings and pacing. The [companion Hades example](12-hades-starter-happy-path-zh-hant.md), in Traditional Chinese, shows the happy path for a new player's first session.
 
 The explanations here come from general design knowledge and were not checked against sources during the session. Treat the definitions and naming as common usage, not as fixed standards.
 

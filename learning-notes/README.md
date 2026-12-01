@@ -71,5 +71,5 @@ The two-digit filename prefix follows the order in which each note subject was m
   - What does a UX happy path look like, and what is a session trace in game design?
   - How does a session trace differ from a happy path, and what do game designers call a happy path?
   - How can a game loop that is not built yet be written down at the detail of a session trace?
-- [Example: a Hades starter happy path and session walkthrough (Traditional Chinese)](12-hades-starter-happy-path-zh-hant.md)
-  - What do a happy path, its unhappy paths, and a target session walkthrough look like for a new player's first session?
+- [Example: a Hades starter happy path (Traditional Chinese)](12-hades-starter-happy-path-zh-hant.md)
+  - What do a happy path and its unhappy paths look like for a new player's first session in a game?
