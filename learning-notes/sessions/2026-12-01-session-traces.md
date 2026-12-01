@@ -55,6 +55,7 @@
 - The user chose a famous-game example as the way to show a teammate the expected document.
 - The user preferred the example as Markdown and focused on the starter experience.
 - The user leans towards "happy path" as the term their teammate would recognise, as a tentative choice.
+- During the write-up, the user decided to focus only on the happy path and concluded that a session trace is not the format they want. The target session walkthrough and the beat chart were left out of the note; the user did not recall the beat chart from the session.
 
 ## Set aside
 
