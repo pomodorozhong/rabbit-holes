@@ -73,3 +73,8 @@ The two-digit filename prefix follows the order in which each note subject was m
   - How can a happy path describe a game loop that is not built yet, including planned failure?
 - [Example: a Hades starter happy path (Traditional Chinese)](12-hades-starter-happy-path-zh-hant.md)
   - What do a happy path and its unhappy paths look like for a new player's first session in a game?
+- [Moving past bite-sized agent PRs](13-moving-past-bite-sized-agent-prs.md)
+  - How can I give agents bigger tasks without losing code quality, and which reviews can checks take over?
+  - What is Osmani's 2x–100x ladder, and how can I tell where I am on it?
+  - Why doesn't parallel work fit serial, taste-heavy projects, and what levers remain?
+  - What do "ask big, then trim" prompts look like?
