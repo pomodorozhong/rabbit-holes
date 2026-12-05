@@ -48,7 +48,7 @@ This note comes from a session on two late-2026 pieces about working with coding
 
 **What does "ask big, then trim" look like as prompts?**
 
-- Davis's loop has four steps. The prompt wording below is written from his workflow, not quoted from him.
+- Davis's loop has four steps. The prompt wording below is written from his workflow, not quoted from him. [Prompt templates: ask big, then trim](13-ask-big-then-trim-prompts.md) has the full templates and a worked example.
 - **Ask big:** describe the end state, the guardrails, and a definition of done that includes running the result and showing screenshots or output. Allow it to run long, and ask it to finish with the guesses it made and a few numbered follow-up questions. Expect the first result to be rough; its job is to give you something to react to.
 - **Fan out at a taste decision:** "Make 12 clearly different versions of X, varying along these axes. Put them on one numbered page with screenshots. Don't pick one."
 - **Trim:** name the keepers and why, record the reason in a taste-notes file, apply the winner everywhere, and delete the other versions and any code only they used.
