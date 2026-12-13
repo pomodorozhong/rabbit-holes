@@ -35,6 +35,7 @@ Reusable formats: [Community shortlist](../../.agents/skills/ai-research-report/
 | [report-2026-11-22-video-ai-news.md](./report-2026-11-22-video-ai-news.md) | video [bj3JTd-ezYg](https://youtu.be/bj3JTd-ezYg) (as of 2026-11-22) | All 28 chapters; Depth Pro 2 for live metric depth, Voice Isolator for speech cleanup, an experimental SenseNova-Loop-9B GGUF on a llama.cpp fork, and WeMM-Video as a Linux-only near-miss |
 | [report-2026-11-29-video-ai-news.md](./report-2026-11-29-video-ai-news.md) | video [QiSvwja6nkA](https://www.youtube.com/watch?v=QiSvwja6nkA) (as of 2026-11-29) | All 27 chapters; Hy-MT3 1.8B and 7B for local translation, an experimental OmniEVIE-4B MLX port for image and document search, and Steppe as a tiny ComfyUI upscaler, with Kandinsky ImageSR and Inkling 2 Mini as near-misses |
 | [report-2026-12-06-video-ai-news.md](./report-2026-12-06-video-ai-news.md) | video [QuMcMALeG8I](https://youtu.be/QuMcMALeG8I) (as of 2026-12-06) | All 31 chapters; Molmo 3 4B in MLX for pointing, masks and depth, VisionPsy2 for documents and charts, VelvetVoice CPU text-to-speech, and experimental Unlimited-SVG and BEN3 paths; why Qwen4-35B-A3B does not fit |
+| [report-2026-12-13-video-ai-news.md](./report-2026-12-13-video-ai-news.md) | video [8lfNEwiC9z0](https://youtu.be/8lfNEwiC9z0) (as of 2026-12-13) | All 34 chapters; Nanbeige4.3-3B GGUF for local agents and coding, Ideogram 4.6 Dev in 4-bit MLX for image editing, ACE Music v1 Flash in staged mode for songs, and why Magenta RealTime 3 is not officially real-time on an M2 Pro |
 
 ## Scripts
 
