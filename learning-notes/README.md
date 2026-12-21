@@ -79,3 +79,8 @@ The two-digit filename prefix follows the order in which each note subject was m
 - [Prompt templates: ask big, then trim](13-ask-big-then-trim-prompts.md)
   - What do the four prompts for asking big, fanning out, trimming, and closing out look like?
   - Where does each step stop for a person's judgment?
+- [Why an include guard can't fix a C++ header cycle](14-cpp-header-dependencies.md)
+  - What does an include guard fix, and why does a header cycle still fail with one?
+  - How do forward declarations break the cycle?
+  - Should a project use `#ifndef` or `#pragma once`?
+  - How can I diagnose the next header failure?

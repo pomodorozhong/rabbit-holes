@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="400" viewBox="0 0 904 400" role="img" aria-labelledby="title description">
+<title id="title">The fixed version has no include loop</title><desc id="description">report.hpp forward-declares class Writer and writer.hpp forward-declares struct Report, so neither header includes the other. main.cpp and report.cpp each include both headers, and only they see both full definitions.</desc>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17212b"/></marker></defs>
+<rect width="904" height="400" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+<text x="32" y="42" font-size="24" font-weight="600">The fixed version: no header includes the other</text>
+<text x="32" y="70" font-size="16" fill="#596677">Each header forward-declares the other type. Only the .cpp files include both headers.</text>
+<rect x="150" y="110" width="260" height="70" rx="8" fill="#eef3f7" stroke="#9aa7b4"/>
+<rect x="494" y="110" width="260" height="70" rx="8" fill="#eef3f7" stroke="#9aa7b4"/>
+<rect x="150" y="280" width="260" height="70" rx="8" fill="#ffffff" stroke="#9aa7b4"/>
+<rect x="494" y="280" width="260" height="70" rx="8" fill="#ffffff" stroke="#9aa7b4"/>
+<g font-family="Menlo, Consolas, monospace" text-anchor="middle">
+<text x="280" y="140" font-size="18">report.hpp</text><text x="280" y="164" font-size="14" fill="#24775a">class Writer;</text>
+<text x="624" y="140" font-size="18">writer.hpp</text><text x="624" y="164" font-size="14" fill="#24775a">struct Report;</text>
+<text x="280" y="310" font-size="18">main.cpp</text><text x="624" y="310" font-size="18">report.cpp</text>
+</g>
+<g font-size="14" text-anchor="middle" fill="#596677"><text x="280" y="334">builds a Report and a Writer</text><text x="624" y="334">defines print and write</text></g>
+<g stroke="#17212b" stroke-width="2" marker-end="url(#ink)">
+<line x1="230" y1="278" x2="230" y2="184"/>
+<line x1="330" y1="278" x2="560" y2="186"/>
+<line x1="674" y1="278" x2="674" y2="184"/>
+<line x1="574" y1="278" x2="344" y2="186"/>
+</g>
+<text x="32" y="384" font-size="15" fill="#596677">Arrows are #include lines. Each .cpp can include the two headers in either order, since neither needs the other read first.</text>
+</g>
+</svg>
