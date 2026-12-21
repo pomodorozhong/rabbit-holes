@@ -88,6 +88,10 @@ int main() {
 }
 ```
 
+Laying out what the compiler reads from `main.cpp` again shows why this version compiles: each type name now appears in a declaration before any line that uses it.
+
+![The fixed translation unit for main.cpp, top to bottom: report.hpp forward-declares Writer and then defines Report, writer.hpp repeats the harmless declaration of Report and defines Writer, and main's body comes after both full definitions.](14-cpp-header-flattened-fixed.svg)
+
 - Build with `c++ -std=c++17 -Wall -Wextra -pedantic main.cpp report.cpp -o report`. Running `./report` prints `July`.
 - Each source file can include the two headers in either order. `<iostream>` is now an implementation detail, so a file that only includes `report.hpp` doesn't pick it up.
 
