@@ -9,16 +9,24 @@
 
 **Why does a cycle still fail with guards?**
 
-- Suppose a `Report` can ask a `Writer` to print it, and a `Writer` accepts a `Report`. Then `main.cpp` includes `report.hpp`, which includes `writer.hpp`, which tries to include `report.hpp` again.
-- The guard skips that second visit, which stops the loop. But `report.hpp` hasn't reached its `Report` declaration yet, so `writer.hpp` mentions a name the compiler doesn't know.
-- Reversing the include order only changes which type name is missing.
+Suppose a `Report` can ask a `Writer` to print it, and a `Writer` accepts a `Report`. If each header includes the other, `main.cpp` includes `report.hpp`, which includes `writer.hpp`, which tries to include `report.hpp` again.
+
+![The include loop: main.cpp includes report.hpp, which includes writer.hpp, which includes report.hpp again. The guard skips that third include, and writer.hpp then uses Report before it is declared.](14-cpp-header-cycle.svg)
+
+The guard skips that second visit, which stops the loop. But `report.hpp` hasn't reached its `Report` declaration yet. Laying out the text the compiler receives shows the problem: `writer.hpp` mentions `Report` a few lines before `report.hpp` declares it.
+
+![The translation unit for main.cpp, top to bottom: the start of report.hpp, then all of writer.hpp with its include of report.hpp skipped, so class Writer uses Report before struct Report appears in the rest of report.hpp.](14-cpp-header-flattened.svg)
+
+Reversing the include order only changes which type name is missing: with `writer.hpp` first, the compiler stops at `Writer` in `report.hpp` instead.
 
 **How do forward declarations break the cycle?**
 
 - A *forward declaration* such as `class Writer;` says the name is a class without describing it. That's enough for a reference or pointer in a signature.
 - The compiler needs the full definition to reserve space for a by-value member or to compile a method call. So those uses move to the `.cpp`, where both headers can be included.
 
-This example has four files in one directory. One header uses a guard and the other uses `#pragma once` only to show both forms; a real project would normally pick one.
+This example has four files in one directory. One header uses a guard and the other uses `#pragma once` only to show both forms; a real project would normally pick one. Neither header includes the other, so the loop is gone; only the two `.cpp` files include both.
+
+![The fixed layout: report.hpp forward-declares Writer and writer.hpp forward-declares Report. main.cpp and report.cpp each include both headers, and neither header includes the other.](14-cpp-header-fixed.svg)
 
 `report.hpp`
 

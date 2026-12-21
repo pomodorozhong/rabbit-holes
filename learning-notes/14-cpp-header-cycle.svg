@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="300" viewBox="0 0 904 300" role="img" aria-labelledby="title description">
+<title id="title">The include loop in the broken version</title><desc id="description">main.cpp includes report.hpp, report.hpp includes writer.hpp, and writer.hpp includes report.hpp again. The include guard skips that third include, which stops the loop, but writer.hpp then uses Report before report.hpp has declared it.</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17212b"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b4372f"/></marker>
+</defs>
+<rect width="904" height="300" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+<text x="32" y="42" font-size="24" font-weight="600">The include loop in the broken version</text>
+<text x="32" y="70" font-size="16" fill="#596677">Each arrow is an #include, numbered in the order the preprocessor follows them while compiling main.cpp.</text>
+<rect x="32" y="150" width="190" height="64" rx="8" fill="#eef3f7" stroke="#9aa7b4"/>
+<rect x="352" y="150" width="200" height="64" rx="8" fill="#eef3f7" stroke="#9aa7b4"/>
+<rect x="672" y="150" width="200" height="64" rx="8" fill="#eef3f7" stroke="#9aa7b4"/>
+<g font-family="Menlo, Consolas, monospace" font-size="18" text-anchor="middle"><text x="127" y="188">main.cpp</text><text x="452" y="188">report.hpp</text><text x="772" y="188">writer.hpp</text></g>
+<line x1="224" y1="182" x2="348" y2="182" stroke="#17212b" stroke-width="2" marker-end="url(#ink)"/>
+<line x1="554" y1="182" x2="668" y2="182" stroke="#17212b" stroke-width="2" marker-end="url(#ink)"/>
+<text x="286" y="172" font-size="16" font-weight="600" text-anchor="middle">1</text>
+<text x="611" y="172" font-size="16" font-weight="600" text-anchor="middle">2</text>
+<path d="M772 148C772 95 452 95 452 146" fill="none" stroke="#b4372f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#red)"/>
+<text x="612" y="96" font-size="16" fill="#b4372f" text-anchor="middle"><tspan font-weight="600">3</tspan>  report.hpp again: its guard is already defined, so it is skipped</text>
+<g font-size="15" text-anchor="middle">
+<text x="452" y="242">defines its guard, then includes</text><text x="452" y="262">writer.hpp before declaring Report</text>
+<text x="772" y="242" fill="#b4372f" font-weight="600">uses Report: error,</text><text x="772" y="262" fill="#b4372f">Report isn't declared yet</text>
+</g>
+</g>
+</svg>
