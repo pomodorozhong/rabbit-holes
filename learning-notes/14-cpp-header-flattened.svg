@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="500" viewBox="0 0 904 500" role="img" aria-labelledby="title description">
+<title id="title">What the compiler reads from main.cpp in the broken version</title><desc id="description">The preprocessor pastes each header where it is included. Reading the result top to bottom: report.hpp defines its guard and includes string, then writer.hpp is pasted in. Its include of report.hpp is skipped because the guard is defined, so class Writer uses Report in its write method before struct Report appears further down. Clang reports unknown type name Report.</desc>
+<rect width="904" height="500" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+<text x="32" y="42" font-size="24" font-weight="600">What the compiler reads from main.cpp</text>
+<text x="32" y="70" font-size="16" fill="#596677">The preprocessor pastes each header where it is included. The compiler then reads the result top to bottom.</text>
+<rect x="32" y="122" width="160" height="52" fill="#e3edf7"/>
+<rect x="32" y="174" width="160" height="156" fill="#fbeedd"/>
+<rect x="32" y="330" width="160" height="104" fill="#e3edf7"/>
+<g font-size="14"><text x="44" y="144">from report.hpp</text><text x="44" y="196">from writer.hpp,</text><text x="44" y="214">pasted at report.hpp</text><text x="44" y="232">line 5</text><text x="44" y="352">rest of report.hpp</text></g>
+<rect x="200" y="278" width="470" height="26" fill="#fbe4e1"/>
+<rect x="200" y="330" width="470" height="26" fill="#e1f2ea"/>
+<g font-family="Menlo, Consolas, monospace" font-size="15">
+<text x="210" y="140">#define REPORT_EXAMPLE_REPORT_HPP</text>
+<text x="210" y="166">#include &lt;string&gt;  <tspan fill="#596677">// pasted in full</tspan></text>
+<text x="210" y="192">#pragma once</text>
+<text x="210" y="218" fill="#596677">#include "report.hpp"  // skipped: guard defined</text>
+<text x="210" y="244">class Writer {</text>
+<text x="210" y="270">public:</text>
+<text x="246" y="296">void write(const <tspan font-weight="700" fill="#b4372f">Report</tspan>&amp; report);</text>
+<text x="210" y="322">};</text>
+<text x="210" y="348">struct <tspan font-weight="700" fill="#24775a">Report</tspan> {</text>
+<text x="246" y="374">std::string title;</text>
+<text x="246" y="400">void print(Writer&amp; writer) const;</text>
+<text x="210" y="426">};</text>
+</g>
+<g font-size="15"><text x="684" y="289" fill="#b4372f" font-weight="600">error: unknown type</text><text x="684" y="308" fill="#b4372f" font-weight="600">name 'Report'</text>
+<text x="684" y="341" fill="#24775a" font-weight="600">Report is declared</text><text x="684" y="360" fill="#24775a" font-weight="600">only here, too late</text></g>
+<text x="32" y="470" font-size="15" fill="#596677">Clang stops at writer.hpp line 7. Including writer.hpp first instead makes the same thing happen to Writer.</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="650" viewBox="0 0 904 650" role="img" aria-labelledby="title description">
+<title id="title">What the compiler reads from main.cpp after the fix</title><desc id="description">The translation unit for the fixed main.cpp, top to bottom. report.hpp forward-declares class Writer and then defines struct Report, whose print method takes a Writer reference. writer.hpp repeats the declaration of struct Report, which is harmless, and defines class Writer, whose write method takes a Report reference. main.cpp's body comes last, after both full definitions. Every type name is declared before the line that uses it, so it compiles.</desc>
+<rect width="904" height="650" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+<text x="32" y="42" font-size="24" font-weight="600">What the compiler reads from main.cpp after the fix</text>
+<text x="32" y="70" font-size="16" fill="#596677">The same pasting as before, but now every type name is declared before the line that uses it.</text>
+<rect x="32" y="122" width="160" height="182" fill="#e3edf7"/>
+<rect x="32" y="304" width="160" height="156" fill="#fbeedd"/>
+<rect x="32" y="460" width="160" height="130" fill="#eef0f2"/>
+<g font-size="14"><text x="44" y="144">from report.hpp</text><text x="44" y="326">from writer.hpp</text><text x="44" y="482">from main.cpp</text></g>
+<rect x="200" y="252" width="470" height="26" fill="#e1f2ea"/>
+<rect x="200" y="408" width="470" height="26" fill="#e1f2ea"/>
+<g font-family="Menlo, Consolas, monospace" font-size="15">
+<text x="210" y="140">#define REPORT_EXAMPLE_REPORT_HPP</text>
+<text x="210" y="166">#include &lt;string&gt;  <tspan fill="#596677">// pasted in full</tspan></text>
+<text x="210" y="192">class <tspan font-weight="700" fill="#24775a">Writer</tspan>;</text>
+<text x="210" y="218">struct <tspan font-weight="700" fill="#24775a">Report</tspan> {</text>
+<text x="246" y="244">std::string title;</text>
+<text x="246" y="270">void print(<tspan font-weight="700" fill="#24775a">Writer</tspan>&amp; writer) const;</text>
+<text x="210" y="296">};</text>
+<text x="210" y="322">#pragma once</text>
+<text x="210" y="348" fill="#596677">struct Report;</text>
+<text x="210" y="374">class Writer {</text>
+<text x="210" y="400">public:</text>
+<text x="246" y="426">void write(const <tspan font-weight="700" fill="#24775a">Report</tspan>&amp; report);</text>
+<text x="210" y="452">};</text>
+<text x="210" y="478">int main() {</text>
+<text x="246" y="504">Report report{"July"};</text>
+<text x="246" y="530">Writer writer;</text>
+<text x="246" y="556">report.print(writer);</text>
+<text x="210" y="582">}</text>
+</g>
+<g font-size="15" font-weight="600" fill="#24775a">
+<text x="684" y="185">forward declaration</text><text x="684" y="204">of Writer</text>
+<text x="684" y="263">fine: Writer was</text><text x="684" y="282">declared 3 lines up</text>
+<text x="684" y="419">fine: Report was</text><text x="684" y="438">defined above</text>
+</g>
+<g font-size="15" fill="#596677">
+<text x="684" y="341">a repeat declaration,</text><text x="684" y="360">which is harmless</text>
+<text x="684" y="523">both full definitions</text><text x="684" y="542">are above, so main</text><text x="684" y="561">can build and call</text>
+</g>
+<text x="32" y="626" font-size="15" fill="#596677">The four files build without warnings and print July. Including writer.hpp first also works.</text>
+</g>
+</svg>
